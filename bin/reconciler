@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""核对器启动包装。
+
+推荐用隔离模式运行，避免数据目录中被植入的同名模块（如 json.py）被
+加载::
+
+    python3 -I bin/reconciler check demo_data/*.jsonl --rules demo_data/rules.json
+"""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from reconciler.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())
